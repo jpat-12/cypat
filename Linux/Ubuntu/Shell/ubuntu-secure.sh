@@ -304,4 +304,4 @@ done
 
 
 echo "This script is complete" 
-echo "Please run <  cd /root/Secure-Linux && /root/Secure-Linux/user-manager.sh  >" 
+echo "Please run < cd /root/Secure-Linux && /root/cypat/Linux/Ubunty/Shell/user-manager.sh >"
