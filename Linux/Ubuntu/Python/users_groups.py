@@ -1,10 +1,16 @@
 import subprocess
+from getpass import getpass
 from util import run_command
 from util import clear
 
 def manage_users():
     next_step = input("Press enter to proceed to next step(managing users), type 'skip' to skip this step")
     if next_step == "skip": return   
+    # Asked at run time so the password never lives in the script
+    new_password = ""
+    while not new_password:
+        new_password = getpass("New password for the users: ")
+    pw = new_password.encode()
     # Declares lists of authorized admins and authorized users
     authadmns = []
     authusrs = []
@@ -45,7 +51,7 @@ def manage_users():
                 run_command(f"sudo deluser {usr}") # Deletes the user
                 usrlist.remove(usr) # Removes the user from the array to make looping through it faster
 
-            subprocess.run(["passwd", usr], input=b"REDACTED_PASSWORD\nREDACTED_PASSWORD\n", check=True) # Sets passwords
+            subprocess.run(["passwd", usr], input=pw + b"\n" + pw + b"\n", check=True) # Sets passwords
             print(f"\nSuccessfully changed password for {usr}")
 
             # Setting correct user permissions
@@ -63,13 +69,13 @@ def manage_users():
         if authadm not in usrlist: 
             print("Adding user {authadm}")
             try:
-                subprocess.run(["sudo", "adduser", authadm], input=b"REDACTED_PASSWORD\nREDACTED_PASSWORD\n\n\n\n\n\n\n")
+                subprocess.run(["sudo", "adduser", authadm], input=pw + b"\n" + pw + b"\n\n\n\n\n\n\n")
             except Exception as e: print("Error:", e)
 
     for authusr in authusrs:
         if authusr not in usrlist: 
             try:
-                subprocess.run(["sudo", "adduser", authusr], input=b"REDACTED_PASSWORD\nREDACTED_PASSWORD\n\n\n\n\n\n\n")
+                subprocess.run(["sudo", "adduser", authusr], input=pw + b"\n" + pw + b"\n\n\n\n\n\n\n")
             except Exception as e: print("Error:", e)
 
     while True:

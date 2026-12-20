@@ -7,6 +7,3 @@
 sudo apt install git && cd /tmp && git clone https://github.com/jpat-12/cypat.git && cd cypat/Linux/Debian/ && chmod +x debian-secure.sh && ./debian-secure.sh
 ```
 
-```bash 
-REDACTED_HASH
-```

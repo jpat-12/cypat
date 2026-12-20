@@ -15,7 +15,11 @@ if [ "$EUID" -ne 0 ]; then
 fi
 
 # predefined variables
-newPassword="REDACTED_PASSWORD"
+# Asked at run time so the password never lives in the script
+newPassword=""
+while [ -z "$newPassword" ]; do
+    read -rsp "New password for the other users (and GRUB): " newPassword; echo
+done
 whitelistedServices=("sysstat" "usbguard" "usbguard-dbus" "netfilter-persistent" "psad" "anacron" "haveged" "auditd" "acct" "fail2ban" "gdm3" "open-vm-tools" "acpid" "apparmor" "apport" "avahi-daemon" "ccsclient" "checkfs.sh" "checkroot-bootclean.sh" "checkroot.sh" "console-setup" "cron" "cups" "cups-browsed" "dbus" "dns-clean" "grub-common" "hostname.sh" "hwclock.sh" "irqbalance" "kerneloops" "killprocs" "kmod" "lightdm" "mountall-bootclean.sh" "mountall.sh" "mountdevsubfs.sh" "mountkernfs.sh" "mountnfs-bootclean.sh" "mountnfs.sh" "network-manager" "networking" "nmbd" "ondemand" "openbsd-inetd" "plymouth" "plymouth-log" "pppd-dns" "procps" "rc.local" "resolvconf" "rsyslog" "speech-dispatcher" "udev" "ufw" "umountfs" "umountnfs.sh" "umountroot" "unattended-upgrades" "urandom" "uuidd" "vmware-tools" "vmware-tools-thinprint" "whoopsie" "x11-common")
 whitelistedSoftware=("upower")
 whitelistedSoftware+=$whitelistedServices

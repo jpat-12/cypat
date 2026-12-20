@@ -1,0 +1,11 @@
+# Third-party Windows tools are downloaded by whoever runs the scripts, never committed.
+# See Windows/THIRD-PARTY-TOOLS.md.
+*.exe
+*.msi
+*.dll
+*.mui
+# Script output and local notes
+script_log.txt
+AlteredConfigs*.txt
+CompletedQuestions.txt
+*Passwords*.txt
