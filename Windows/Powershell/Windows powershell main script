@@ -89,7 +89,9 @@ whoami
 pause
 
 # Define the new password
-$newPassword = "REDACTED_PASSWORD"
+# Ask for the new password at run time so it never lives in the script
+$securePassword = Read-Host "Enter the new password for the other users" -AsSecureString
+$newPassword = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword))
 
 # Prompt the user to enter the names of users to skip password changes
 $skipUsers = Read-Host "Enter the name(s) of the user(s) to skip password changes (comma-separated). Press Enter to skip entering a username."

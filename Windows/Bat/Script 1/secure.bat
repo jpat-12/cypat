@@ -3,6 +3,11 @@ rem Preferences and initialization
 color 0b
 title CyberPatriot Windows Script
 setlocal ENABLEDELAYEDEXPANSION
+rem Asked at run time so the password never lives in the script
+set "NEWPASS="
+:askpass
+set /p "NEWPASS=Enter the password to give added and changed users: "
+if not defined NEWPASS goto askpass
 Rem Find location with LGPO.exe and cd to it (for if the file was selected to run as admin)
 cd C:\Users
 :: Since there should be only one location with LGPO.exe in it (the scripts folder dragged into the VM) it should only cd once
@@ -342,7 +347,7 @@ if %ERRORLEVEL% equ 1 (
                 if not defined seen[%%a] (
                     set missingadminsexist=y
                     echo Adding missing user: %%a
-                    net user %%a q1W@e3R$t5Y^u7I*o9 /add
+                    net user %%a "!NEWPASS!" /add
                 )
             )
             if not defined missingadminsexist (
@@ -439,14 +444,14 @@ if %ERRORLEVEL% equ 3 (
 if %ERRORLEVEL% equ 2 echo Skipping user passwords...
 if %ERRORLEVEL% equ 1 (
     echo ------------------------------------------------------------------------------------
-    echo *** Changing password of every user to "q1W@e3R$t5Y^u7I*o9"...                   ***
+    echo *** Changing password of every user to the password you entered...              ***
     for /f "delims=" %%a in ('cscript //NoLogo .\GetLocalUsers.vbs') do (
         if !USERNAME! equ %%a (
             echo Skipping current user %%a...
             echo:
         ) else (
             echo Changing password of %%a...
-            net user %%a q1W@e3R$t5Y^u7I*o9
+            net user %%a "!NEWPASS!"
         )
     )
     echo *** Finished                                                                     ***

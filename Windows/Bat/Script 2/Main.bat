@@ -306,10 +306,15 @@ echo Renamed Administrator to "Dude" and Guest to "LameDude"
 goto:EOF
 
 :passwords
-echo Making passwords expire, and setting password to: CyberPatriot1 IMPORTANT
+rem Asked at run time so the password never lives in the script
+set "NEWPASS="
+:askpass
+set /p "NEWPASS=Enter the new password for the listed users: "
+if not defined NEWPASS goto askpass
+echo Making passwords expire and setting the password you entered IMPORTANT
 echo Please change the main account password after script
 for /f "tokens=*" %%a in ('type %path%resources\users.txt') do (
-	net user "%%a" "CyberPatriot1"
+	net user "%%a" "%NEWPASS%"
 	C:\Windows\System32\wbem\wmic UserAccount where Name="%%a" set PasswordExpires=True
 )
 echo Made passwords expire, and set passwords
