@@ -249,10 +249,15 @@ set_users()
 
 set_passwords()
 {
+	# Asked at run time so the password never lives in the script
+	new_password=""
+	while [ -z "$new_password" ]; do
+		read -rsp "New password for the listed users: " new_password; echo
+	done
 	for i in `more userlist.txt `
 	do
 		echo $i
-		echo "+AcVd8$#C7yhnP=!uLY%" | passwd Š-stdin "$i"
+		echo "$i:$new_password" | chpasswd
 		echo; echo "User $usernameÕs password changed!"
 	done
 }

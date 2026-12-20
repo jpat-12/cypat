@@ -205,7 +205,11 @@ done
 
 echo "Changing passwords of users in /root/users/users-all2.txt"
 # Define the new password
-new_password="REDACTED_PASSWORD"  # Note: Use \$ to escape the dollar sign
+# Asked at run time so the password never lives in the script
+new_password=""
+while [ -z "$new_password" ]; do
+  read -rsp "New password for these users: " new_password; echo
+done
 
 # Check if the user list file exists
 user_list_file="/root/users/users-all2.txt"
